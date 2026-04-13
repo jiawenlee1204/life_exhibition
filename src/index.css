@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #f3f1eb;
+  color: #1f1f1d;
+  font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.exhibition-paper {
+  position: relative;
+}
+
+.exhibition-paper::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(193, 167, 141, 0.14), transparent 35%),
+    radial-gradient(circle at 80% 80%, rgba(172, 163, 152, 0.11), transparent 35%);
+  z-index: 0;
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #ece8de;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #a18979;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8f776a;
+}
+
+/* Glow 效果 */
+.glow-effect {
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.5);
+}
+
+.glow-effect:hover {
+  box-shadow: 0 0 40px rgba(168, 85, 247, 0.8);
+}
+
+/* Neon 边框 */
+.neon-border {
+  border: 2px solid rgba(168, 85, 247, 0.5);
+  box-shadow: inset 0 0 10px rgba(168, 85, 247, 0.2);
+}
+
+.neon-border:hover {
+  border-color: rgba(168, 85, 247, 1);
+  box-shadow: inset 0 0 20px rgba(168, 85, 247, 0.4), 0 0 20px rgba(168, 85, 247, 0.5);
+}
+
+/* 卡片动画 */
+@keyframes cardSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card-slide-in {
+  animation: cardSlideIn 0.5s ease-out forwards;
+}
